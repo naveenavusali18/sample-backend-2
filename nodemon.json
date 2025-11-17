@@ -1,0 +1,9 @@
+{
+  "watch": ["routes", "views", "app.js", "bin"],
+  "ext": "js,jade,json",
+  "ignore": ["public/*", "node_modules/*", "dist/*"],
+  "exec": "node ./bin/www",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

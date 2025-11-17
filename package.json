@@ -3,14 +3,27 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node ./bin/www",
+    "dev": "NODE_ENV=development nodemon ./bin/www",
+    "build": "npm run clean && npm run copy-assets",
+    "clean": "rm -rf dist",
+    "copy-assets": "mkdir -p dist && cp -r public dist/ && cp -r views dist/ && cp -r routes dist/ && cp app.js dist/ && cp -r bin dist/",
+    "prod": "NODE_ENV=production node ./bin/www",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "dependencies": {
+  "dependencies": { 
     "cookie-parser": "~1.4.4",
     "debug": "~2.6.9",
     "express": "~4.16.1",
     "http-errors": "~1.6.3",
     "jade": "~1.11.0",
     "morgan": "~1.9.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
   }
 }
